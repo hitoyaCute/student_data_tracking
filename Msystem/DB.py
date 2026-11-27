@@ -91,7 +91,7 @@ def fetch_teacher_data(teacher_id: int, class_id: int) -> dict:
         student_rows = c.execute("""
             SELECT DISTINCT u.USER_ID, u.user_name FROM users u
             JOIN student_score_card sc ON sc.owner = u.USER_ID
-            WHERE sc.class = ? ORDER BY u.user_name
+            WHERE sc.class = ? ORDER BY u.USER_ID
         """, (class_id,)).fetchall()
         students = [{"id": str(r[0]), "name": r[1]} for r in student_rows]
 

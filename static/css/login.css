@@ -77,7 +77,7 @@ button[type="submit"] {
   transition: background 0.0s ease-in-out;
 }
 
-button[type="submit"]:hover {
+button:hover {
   transition: background 0.8s ease-in-out;
   background: #262624;
 }

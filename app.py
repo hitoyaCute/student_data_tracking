@@ -38,8 +38,10 @@ def login():
         return flask.redirect("/dashboard")
  
     if flask.request.method == "POST":
-        username = flask.request.form.get("user_name", "")
+        username = flask.request.form.get("username", "")
         password = flask.request.form.get("password", "")
+
+        print(f"login {username = } {password = }")
  
         user = DB.get_user(username)
  
@@ -53,8 +55,8 @@ def login():
             )
  
     return flask.render_template("login.html")
- 
- 
+
+
 @app.route("/logout")
 def logout():
     flask.session.clear()
@@ -67,7 +69,7 @@ def dashboard_root():
  
     if user is None:
         return flask.redirect("/login")
- 
+
     if user.is_teacher():
         return dashboard_teacher(user)
     elif user.is_student():
@@ -78,7 +80,7 @@ def dashboard_root():
         return flask.redirect("/login")
 
 def dashboard_teacher(user: User):
-    class_id = flask.request.args.get("class_id", -1,type=int)
+    class_id = flask.request.args.get("class_id", -1, type=int)
     data     = DB.fetch_teacher_data(user.user_id, class_id)
     return flask.render_template("dashboard-teacher.html",
         teacher_name       = user.user_name,
